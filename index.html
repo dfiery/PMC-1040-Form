@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form 1040 Practice · Practical Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Paper-form look: black rules, IRS-style line numbers, blue for help, green/amber/red for grading */
+:root{--ink:#14181f;--mut:#5a6272;--line:#1d2330;--soft:#f3f5f9;--paper:#fff;--bg:#e9edf3;--blue:#2d70b3;--green:#2f8a3e;--amber:#b7791f;--red:#c53b37;--purple:#6042a6;--hl:#ffe78a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+button{font:inherit}
+[hidden]{display:none!important}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ---------- top bar ---------- */
+header.top{background:#16324f;color:#fff;padding:10px max(2vw,12px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+header.top h1{font:700 18px Lexend,sans-serif;margin:0;letter-spacing:-.01em}
+@media (max-width:1500px){header.top h1 small{display:none}.ctrl>label{display:none}}
+header.top h1 small{font:500 13px Inter;opacity:.8;display:block;letter-spacing:0}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl label{font-size:13px;opacity:.9}
+.ctrl input[type=text]{padding:7px 10px;border-radius:8px;border:0;width:10em;font:inherit}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:7px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:#16324f}
+.btn{border:0;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn.go{background:#f2b632;color:#16324f}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn.light{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.spacer{flex:1}
+.score{font:700 13.5px Lexend,sans-serif;background:rgba(255,255,255,.12);padding:7px 12px;border-radius:9px;white-space:nowrap}
+.tog{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;padding:18px max(2vw,10px);max-width:1500px;margin:0 auto;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.docs{position:static!important;max-height:none!important}}
+.docs{position:sticky;top:72px;max-height:calc(100vh - 84px);display:flex;flex-direction:column;background:var(--paper);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dtabs{display:flex;gap:4px;padding:8px 8px 0;border-bottom:1px solid #cfd5df;flex-wrap:wrap}
+.dtabs button{border:1px solid transparent;border-bottom:0;background:none;padding:8px 12px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600;color:var(--mut)}
+.dtabs button[aria-selected=true]{background:var(--soft);border-color:#cfd5df;color:var(--ink)}
+.dpanes{overflow:auto;padding:14px;background:var(--soft);border-radius:0 0 12px 12px;flex:1}
+
+/* coach box */
+.coach{margin:0 0 14px;border-radius:12px;padding:12px 14px;background:#eef4fb;border-left:5px solid var(--blue);font-size:14.5px}
+.coach b{color:var(--blue)}
+.coach.refund{background:#ecf7ee;border-color:var(--green)}.coach.refund b{color:var(--green)}
+.coach.owe{background:#fdf0ef;border-color:var(--red)}.coach.owe b{color:var(--red)}
+.hintbox{margin:0 0 14px;border-radius:12px;padding:12px 14px;background:#fff8e1;border:1.5px dashed var(--amber);font-size:14.5px}
+.hintbox h4{margin:0 0 4px;font:700 14px Lexend,sans-serif;color:var(--amber)}
+.hintbox p{margin:4px 0}
+
+/* ---------- 1040 paper ---------- */
+.paper{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px;padding:18px 20px 24px;position:relative}
+.f-head{display:grid;grid-template-columns:auto 1fr auto;border-bottom:3px solid var(--line);padding-bottom:6px;gap:12px;align-items:end}
+.f-head .fno{font:700 13px Inter}.f-head .fno b{font:700 38px/1 Lexend,sans-serif;display:block;letter-spacing:-.03em}
+.f-head .ttl{font:700 19px Inter;line-height:1.2}.f-head .ttl small{display:block;font:500 11px Inter;color:var(--mut)}
+.f-head .yr{font:700 40px/1 Lexend,sans-serif;letter-spacing:-.02em}
+.practice{position:absolute;top:8px;right:20px;font:700 10px Inter;color:var(--red);letter-spacing:.06em}
+.sec{display:grid;grid-template-columns:96px minmax(0,1fr);border-bottom:1.5px solid var(--line)}
+.sec>.sname{font:700 14px Inter;padding:8px 8px 8px 0;border-right:1px solid var(--line);line-height:1.25}
+.sec>.sname small{display:block;font:400 10.5px/1.35 Inter;color:var(--mut);margin-top:6px}
+.sec>.sbody{min-width:0}
+.sdbox{margin-top:10px;border:1px solid var(--line);padding:6px;font:400 10.5px/1.35 Inter;color:var(--ink)}
+.sdbox b{font-size:11px}
+@media (max-width:560px){.sec{grid-template-columns:1fr}.sec>.sname{border-right:0;border-bottom:1px solid #aab}}
+
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) 34px 150px 26px;align-items:center;border-bottom:1px solid #c9ced8;min-height:34px;position:relative}
+.row:last-child{border-bottom:0}
+.row .ln{font:700 12.5px Inter;padding-left:6px}
+.row .lt{font-size:13px;padding:5px 6px 5px 0;line-height:1.3}
+.row .lt em{color:var(--mut);font-style:normal;font-size:12px}
+.row .bn{font:700 12px Inter;text-align:center;border-left:1px solid var(--line);align-self:stretch;display:flex;align-items:center;justify-content:center;background:#f1f2f5}
+.row input.amt{width:100%;height:100%;border:0;border-left:1px solid var(--line);padding:6px 8px;font:500 14.5px "JetBrains Mono",monospace;text-align:right;background:#fff;color:var(--ink);padding-right:22px}
+.row input.amt:focus{outline:2px solid var(--blue);outline-offset:-2px;background:#f4f8fd}
+.row.na{color:#8a91a0;background:repeating-linear-gradient(135deg,#fafbfc 0 6px,#f2f4f7 6px 12px)}
+.row.na .bn{background:#e7e9ee}
+.row.na .naamt{border-left:1px solid var(--line);align-self:stretch;background:#e7e9ee}
+.hbtn{border:0;background:none;cursor:pointer;font-size:15px;padding:0;width:26px;height:26px;border-radius:50%;color:var(--amber)}
+.hbtn:hover,.hbtn:focus-visible{background:#fff3cc;outline:none}
+body.nohints .hbtn{visibility:hidden}
+
+/* id fields */
+.idgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:1.5px solid var(--line)}
+.fld{border-right:1px solid #c9ced8;border-bottom:1px solid #c9ced8;padding:3px 6px 4px;position:relative}
+.fld label{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);gap:4px}
+.fld input[type=text]{width:100%;border:0;font:500 14.5px Inter;padding:3px 0;background:transparent;color:var(--ink)}
+.fld input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-radius:3px}
+.fld .hbtn{width:20px;height:20px;font-size:13px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}.c12{grid-column:span 12}
+@media (max-width:560px){.idgrid>.fld{grid-column:span 12}}
+.chk{display:flex;flex-wrap:wrap;gap:4px 18px;padding:6px 4px;font-size:13px}
+.chk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue)}
+.grp{padding:6px 0;border-bottom:1px solid #c9ced8;display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center}
+.grp .gt{font-size:13px;padding:0 6px}
+.grp .gt b{margin-right:6px}
+
+/* grading marks */
+.mark{position:absolute;right:32px;top:9px;font:700 13px Inter;pointer-events:none}
+.fld .mark{right:26px;top:4px;transform:none}
+.ok input.amt,.ok input[type=text]{background:#e8f5ea}
+.ft input.amt,.ft input[type=text]{background:#fff4dc}
+.bad input.amt,.bad input[type=text]{background:#fde9e8}
+.ok>.mark{color:var(--green)}.ft>.mark{color:var(--amber)}.bad>.mark{color:var(--red)}
+.ok.grp,.ok.chkwrap{background:#e8f5ea}.bad.grp,.bad.chkwrap{background:#fde9e8}.ft.grp{background:#fff4dc}
+.fbk{grid-column:1/-1;font-size:12.5px;padding:4px 8px 6px 54px;line-height:1.35}
+.bad .fbk{color:var(--red)}.ft .fbk{color:#8a5a12}.ok .fbk{color:var(--green)}
+.fld .fbk{padding:2px 0 3px}
+.chkwrap{position:relative}
+
+/* ---------- source documents ---------- */
+.doc{background:#fff;border:1.5px solid #222;font-size:12px;position:relative;margin-bottom:14px}
+.doc .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 30px Lexend,sans-serif;color:rgba(197,59,55,.09);transform:rotate(-14deg);letter-spacing:.06em;text-align:center}
+.box{border:1px solid #222;margin:-0.5px;padding:3px 5px 4px;min-height:42px;position:relative;transition:background .3s}
+.box .bl{font-size:10px;line-height:1.2;color:#333}
+.box .bl b{font-size:10.5px;color:#000;margin-right:3px}
+.box .bv{font:500 13.5px "JetBrains Mono",monospace;margin-top:2px;white-space:pre-line}
+.box.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,60%{background:var(--hl);box-shadow:0 0 0 3px #f2b632 inset}100%{background:transparent}}
+.w2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr)}
+.w2 .tall{grid-row:span 2}
+.foot{display:flex;justify-content:space-between;align-items:end;padding:6px 8px;border-top:2px solid #222;gap:10px;flex-wrap:wrap}
+.foot .fname{font:700 14px Inter}.foot .fname b{font:700 22px Lexend,sans-serif;margin-right:4px}
+.foot .fy{font:700 26px Lexend,sans-serif}
+.foot small{font-size:10px;color:#444}
+.i99{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr)}
+.scn{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #cfd5df;margin-bottom:14px}
+.scn h3{font:700 18px Lexend,sans-serif;margin:0 0 6px}
+.scn p{margin:6px 0}
+.scn ul{margin:6px 0;padding-left:20px}
+.scn .card{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+.scn .card dt{color:var(--mut)}.scn .card dd{margin:0;font-weight:600}
+.check{background:linear-gradient(#eaf3ec,#dfeee3);border:1.5px solid #6a8f72;border-radius:6px;padding:14px 16px 10px;font-size:13px;position:relative;margin-bottom:12px}
+.check .r1{display:flex;justify-content:space-between}
+.check .bank{font:700 15px Lexend,sans-serif}
+.check .lineu{border-bottom:1px solid #6a8f72;min-height:20px;margin:10px 0 6px;color:#4c6152}
+.check .micr{font:500 17px "JetBrains Mono",monospace;letter-spacing:.06em;margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+.check .micr span{padding:2px 4px;border-radius:4px}
+.check .lab{display:flex;gap:18px;font-size:10.5px;color:#4c6152;flex-wrap:wrap}
+.check .lab span{min-width:90px}
+.check .micr span.flash{animation:flash 2.4s ease}
+.ttool{background:#fff;border-radius:10px;padding:14px;border:1px solid #cfd5df}
+.ttool h3{font:700 17px Lexend,sans-serif;margin:0 0 6px}
+.ttool input{font:500 15px "JetBrains Mono",monospace;padding:7px 10px;border:1.5px solid #b8c0cc;border-radius:8px;width:9em}
+table.tt{border-collapse:collapse;width:100%;margin-top:10px;font:500 13px "JetBrains Mono",monospace}
+table.tt th,table.tt td{border:1px solid #888;padding:4px 6px;text-align:right}
+table.tt th{font:600 11px Inter;background:#f0f2f5;text-align:center}
+table.tt tr.here td{background:#fff6cc}
+table.tt td.sing{font-weight:700}
+.small{font-size:12.5px;color:var(--mut)}
+
+/* report */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.rep{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px}
+.rep h2{font:700 22px Lexend,sans-serif;margin:0 0 4px}
+.rep .big{font:700 44px Lexend,sans-serif;color:var(--blue)}
+.rep table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.rep td,.rep th{border-bottom:1px solid #e0e4ea;padding:5px 6px;text-align:left;vertical-align:top}
+.rep .st-ok{color:var(--green);font-weight:700}.rep .st-ft{color:var(--amber);font-weight:700}.rep .st-bad{color:var(--red);font-weight:700}
+.rep .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.welcome .rep p{margin:8px 0}
+.welcome ol{padding-left:20px;margin:6px 0}
+@media print{
+  body.printing>*:not(#report){display:none!important}
+  body.printing #report{position:static;background:none;padding:0;display:block}
+  body.printing .rep{max-height:none;box-shadow:none;padding:0}
+  body.printing .rep .acts{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Form 1040 Practice<small>Practical Math · Tax Year 2026 · Single filer</small></h1>
+  <div class="ctrl">
+    <label for="sname">Your name</label>
+    <input id="sname" type="text" autocomplete="name" placeholder="First Last">
+  </div>
+  <div class="ctrl">
+    <label>Version</label>
+    <div class="seg" id="vers" role="group" aria-label="Practice version">
+      <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button>
+    </div>
+  </div>
+  <label class="tog"><input type="checkbox" id="hintsOn" checked> Hints</label>
+  <span class="spacer"></span>
+  <span class="score" id="score">Not checked yet</span>
+  <button class="btn go" id="checkBtn">Check my work</button>
+  <button class="btn ghost" id="repBtn">Report</button>
+  <button class="btn ghost" id="resetBtn" title="Erase this version and start over">↺ Reset</button>
+</header>
+
+<div class="layout">
+  <!-- ================= FORM 1040 ================= -->
+  <main>
+    <div class="paper" id="paper">
+      <div class="practice">PRACTICE COPY — NOT FOR FILING</div>
+      <div class="f-head">
+        <div class="fno">Form<b>1040</b></div>
+        <div class="ttl">U.S. Individual Income Tax Return<small>Department of the Treasury—Internal Revenue Service · For the year Jan. 1–Dec. 31, 2026</small></div>
+        <div class="yr">2026</div>
+      </div>
+      <div id="formBody"></div>
+    </div>
+  </main>
+
+  <!-- ================= SOURCE DOCUMENTS ================= -->
+  <aside class="docs" aria-label="Your tax documents">
+    <div class="dtabs" role="tablist" id="dtabs">
+      <button role="tab" data-d="scn">Your Info</button>
+      <button role="tab" data-d="w2">W-2</button>
+      <button role="tab" data-d="int">1099-INT</button>
+      <button role="tab" data-d="bank">Bank Check</button>
+      <button role="tab" data-d="table">Tax Table</button>
+    </div>
+    <div class="dpanes" id="dpanes">
+      <div id="hint" class="hintbox" hidden></div>
+      <div id="coach" class="coach"></div>
+      <section data-p="scn"></section>
+      <section data-p="w2"></section>
+      <section data-p="int"></section>
+      <section data-p="bank"></section>
+      <section data-p="table"></section>
+    </div>
+  </aside>
+</div>
+
+<div class="modal welcome" id="welcome" hidden>
+  <div class="rep" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt">Let's do your taxes! 🧾</h2>
+    <p>You are pretending to be a young adult who worked one job in 2026 and earned a little bank interest. Your job: fill out <b>Form 1040</b> using your <b>W-2</b> and <b>1099-INT</b>.</p>
+    <ol>
+      <li>Type <b>your own name</b> at the top (for your report), then pick the version your teacher assigned.</li>
+      <li>Use the tabs on the right to look at your documents. Click any <b>💡</b> to see where to look — the right box will light up.</li>
+      <li><b>Rounding:</b> round every amount to whole dollars (49 cents or less round down, 50 cents or more round up).</li>
+      <li><b>Every white box needs a number.</b> If a line doesn't apply to you, type <b>0</b>. Striped gray lines don't apply — skip them.</li>
+      <li>Only fill in bank info if you get a <b>refund</b>.</li>
+      <li>Press <b>Check my work</b> as many times as you like. Green = right, yellow = your math is right but it used a wrong number from earlier, red = try again.</li>
+    </ol>
+    <p class="small">Your answers save automatically in this browser.</p>
+    <div class="acts"><button class="btn" id="startBtn">Start</button></div>
+  </div>
+</div>
+
+<div class="modal" id="report" hidden>
+  <div class="rep" role="dialog" aria-modal="true" aria-labelledby="rt">
+    <h2 id="rt">Form 1040 Practice — Report</h2>
+    <div id="repBody"></div>
+    <div class="acts">
+      <button class="btn" id="printBtn">Print / Save as PDF</button>
+      <button class="btn light" id="closeRep">Back to my form</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   2026 TAX NUMBERS (IRS Rev. Proc. 2025-32)
+   =================================================================== */
+const STD = {single:16100, mfj:32200, hoh:24150};
+const BR = {
+  single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+  mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+  hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]
+};
+BR.mfs = BR.single; // identical below $100,000
+function taxExact(x, st='single'){ // returns cents
+  let t=0, lo=0;
+  for(const [hi,r] of BR[st]){ if(x>lo){ t += (Math.min(x,hi)-lo)*r*100; } lo=hi; }
+  return Math.round(t);
+}
+function tableRow(x){
+  if(x<5) return [0,5];
+  if(x<15) return [5,15];
+  if(x<25) return [15,25];
+  if(x<3000){const lo=Math.floor(x/25)*25;return [lo,lo+25];}
+  const lo=Math.floor(x/50)*50; return [lo,lo+50];
+}
+function tableTax(x, st='single'){ // whole dollars, IRS Tax Table method (midpoint of the row)
+  if(x>=100000) return Math.round(taxExact(x,st)/100);
+  if(x<5) return 0;
+  const [lo,hi]=tableRow(x);
+  return Math.round(taxExact((lo+hi)/2,st)/100);
+}
+
+/* ===================================================================
+   THE THREE PRACTICE VERSIONS (all people, companies, numbers are fictional)
+   =================================================================== */
+const V = {
+ A:{
+  label:'Version A',
+  first:'Riley', mi:'J', last:'Morgan', ssn:'000-41-7286', addr:'48 Birch Hollow Rd', apt:'', city:'Pine Ridge', st:'NH', zip:'03099',
+  occ:'Cashier', age:20,
+  story:'You are 20 years old and work full-time as a cashier at Hilltop Grocery. You rent an apartment with a friend and pay your own bills — nobody claims you as a dependent. You also keep a savings account at Brookside Community Bank that earned a little interest.',
+  w2:{ein:'00-1234567', emp:'Hilltop Grocery Co.\n200 Market St\nPine Ridge, NH 03099', ctrl:'HG-55102',
+      b1:23480.00,b2:1104.00,b3:23480.00,b4:1455.76,b5:23480.00,b6:340.46,b12:'',b13:'',b15:'',b16:'',b17:''},
+  int:{payer:'Brookside Community Bank\n12 Main St\nPine Ridge, NH 03099', ptin:'00-2468013', b1:46.83, b3:'', b4:0, b8:''},
+  bank:{name:'Brookside Community Bank', rt:'123456780', acct:'4471029385', type:'checking', chk:'1042'}
+ },
+ B:{
+  label:'Version B',
+  first:'Jordan', mi:'T', last:'Ellis', ssn:'000-58-3014', addr:'17 Quarry Lane', apt:'3B', city:'Pine Ridge', st:'NH', zip:'03099',
+  occ:'Warehouse associate', age:24,
+  story:'You are 24 years old and live in New Hampshire, but you drive across the border to work in Massachusetts as a warehouse associate at Northfield Distribution. You live on your own and nobody claims you as a dependent. You moved your savings to Lakeshore Online Savings because it pays a high interest rate.',
+  w2:{ein:'00-7654321', emp:'Northfield Distribution LLC\n900 Commerce Way\nHaverhill, MA 01830', ctrl:'ND-30877',
+      b1:38650.00,b2:2050.00,b3:38650.00,b4:2396.30,b5:38650.00,b6:560.43,b12:'',b13:'',b15:'MA  00-7654321',b16:38650.00,b17:1932.50},
+  int:{payer:'Lakeshore Online Savings\nPO Box 4410\nLakeshore, VT 05400', ptin:'00-1357924', b1:742.19, b3:'', b4:0, b8:''},
+  bank:{name:'Lakeshore Online Savings', rt:'345678901', acct:'7700318842', type:'savings', chk:'—'}
+ },
+ C:{
+  label:'Version C',
+  first:'Sam', mi:'A', last:'Rivera', ssn:'000-26-9157', addr:'305 Elm Street', apt:'', city:'Pine Ridge', st:'NH', zip:'03099',
+  occ:'Dental assistant', age:22,
+  story:'You are 22 years old and work as a dental assistant at Bright Path Family Dental. You put part of every paycheck into your 401(k) retirement plan. You live on your own and nobody claims you as a dependent. You have a savings account at Summit Ridge Credit Union. When you opened it you forgot to give them your Social Security number, so they had to hold back some of your interest for taxes ("backup withholding").',
+  w2:{ein:'00-3141592', emp:'Bright Path Family Dental, PC\n77 Orchard Ave\nPine Ridge, NH 03099', ctrl:'BP-00419',
+      b1:44600.00,b2:3980.00,b3:47000.00,b4:2914.00,b5:47000.00,b6:681.50,b12:'D | 2400.00',b13:'retire',b15:'',b16:'',b17:''},
+  int:{payer:'Summit Ridge Credit Union\n9 Summit Rd\nPine Ridge, NH 03099', ptin:'00-2718281', b1:1286.40, b3:'', b4:308.74, b8:''},
+  bank:{name:'Summit Ridge Credit Union', rt:'210987654', acct:'0098123477', type:'savings', chk:'—'}
+ }
+};
+
+/* ===================================================================
+   FORM LINES
+   k = graded money line · f = formula (for answer key AND follow-through)
+   src = [document tab, box id] to light up · na = gray "skip" line
+   =================================================================== */
+const money2 = x => x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const R = x => Math.round(x);
+
+const LINES = [
+ {sec:'Income', note:'Attach Form(s) W-2 here.'},
+ {l:'1a', t:'Total amount from Form(s) W-2, box 1', src:['w2','b1'], base:v=>R(v.w2.b1),
+  hint:v=>`Look at your <b>W-2, box 1</b> ("Wages, tips, other compensation"). Round to whole dollars.${v.w2.b3!==v.w2.b1?' <br>⚠️ Boxes 3 and 5 are a different amount — that\'s on purpose! Only use <b>box 1</b>.':''}`,
+  traps:v=>[[v.w2.b3,'That number is from box 3 (Social Security wages). Use box 1 — it\'s lower because 401(k) money isn\'t taxed yet.'],[v.w2.b2,'That\'s box 2 (tax withheld). You want box 1, your wages.']]},
+ {l:'1b–1i', t:'Household employee wages, tips, Medicaid waiver payments, dependent care benefits, adoption benefits, Form 8919 wages, other earned income, nontaxable combat pay', na:true},
+ {l:'1z', t:'Add lines 1a through 1h', f:g=>g('1a'), src:null,
+  hint:()=>'Add up lines 1a through 1h. Since 1b–1h don\'t apply to you, line 1z is the <b>same as line 1a</b>.'},
+ {l:'2a', t:'Tax-exempt interest', src:['int','b8'], base:()=>0,
+  hint:()=>'Look at <b>1099-INT box 8</b> (tax-exempt interest). It\'s blank, so type <b>0</b>.'},
+ {l:'2b', t:'Taxable interest', src:['int','b1'], base:v=>R(v.int.b1),
+  hint:v=>`Look at your <b>1099-INT, box 1</b> ("Interest income"). Round $${money2(v.int.b1)} to whole dollars.`,
+  traps:v=>[[v.int.b4,'That\'s box 4 (tax withheld). Interest income is box 1.']]},
+ {l:'3a', t:'Qualified dividends', src:null, base:()=>0, hint:()=>'Dividends come on a Form 1099-DIV. You don\'t have one, so type <b>0</b>.'},
+ {l:'3b', t:'Ordinary dividends', src:null, base:()=>0, hint:()=>'No Form 1099-DIV = no dividends. Type <b>0</b>.'},
+ {l:'4a/4b', t:'IRA distributions — taxable amount (4b)', id:'4b', src:null, base:()=>0, hint:()=>'You didn\'t take money out of an IRA (that would come on a Form 1099-R). Type <b>0</b>.'},
+ {l:'5a/5b', t:'Pensions and annuities — taxable amount (5b)', id:'5b', src:null, base:()=>0, hint:()=>'You don\'t get a pension — you\'re just starting your career! Type <b>0</b>.'},
+ {l:'6a/6b', t:'Social security benefits — taxable amount (6b)', id:'6b', src:null, base:()=>0,
+  hint:()=>'This line is for people who <i>receive</i> Social Security checks (usually retirees). The Social Security <i>tax</i> on your W-2 (box 4) does NOT go here. Type <b>0</b>.',
+  traps:v=>[[v.w2.b4,'Careful! Box 4 is Social Security tax you PAID. Line 6 is for Social Security benefits you RECEIVE. Type 0.']]},
+ {l:'7', t:'Capital gain or (loss)', src:null, base:()=>0, hint:()=>'You didn\'t sell any stocks or crypto. Type <b>0</b>.'},
+ {l:'8', t:'Additional income from Schedule 1', src:null, base:()=>0, hint:()=>'Schedule 1 is for things like a side business or unemployment. You don\'t have any. Type <b>0</b>.'},
+ {l:'9', t:'Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your <b>total income</b>', f:g=>g('1z')+g('2b')+g('3b')+g('4b')+g('5b')+g('6b')+g('7')+g('8'),
+  hint:()=>'Add <b>1z + 2b + 3b + 4b + 5b + 6b + 7 + 8</b>. Notice: line <b>2a</b> and <b>3a</b> are NOT in the list — don\'t add them.'},
+ {l:'10', t:'Adjustments to income from Schedule 1', src:null, base:()=>0, hint:()=>'Adjustments are things like student loan interest you paid. You don\'t have any. Type <b>0</b>.'},
+ {l:'11', t:'Subtract line 10 from line 9. This is your <b>adjusted gross income</b> (AGI)', f:g=>g('9')-g('10'),
+  hint:()=>'Line 9 minus line 10. Since line 10 is 0, your AGI is the same as line 9.'},
+
+ {sec:'Tax and Credits', std:true},
+ {l:'12', t:'Standard deduction or itemized deductions', src:['std','std'], base:()=>STD.single,
+  hint:()=>'Look in the <b>gray box at the left edge of this form</b> ("Standard Deduction for—"). You are filing <b>Single</b>.',
+  traps:()=>[[STD.mfj,'That\'s the Married filing jointly amount. You are Single.'],[STD.hoh,'That\'s the Head of household amount. You are Single.']]},
+ {l:'13', t:'Qualified business income deduction / other deductions', src:null, base:()=>0, hint:()=>'This is for business owners and a few special deductions. Not you! Type <b>0</b>.'},
+ {l:'14', t:'Add lines 12 and 13', f:g=>g('12')+g('13'), hint:()=>'Line 12 + line 13.'},
+ {l:'15', t:'Subtract line 14 from line 11. If zero or less, enter -0-. This is your <b>taxable income</b>', f:g=>Math.max(0,g('11')-g('14')),
+  hint:()=>'Line 11 minus line 14. This is the part of your income that actually gets taxed. <b>Next step:</b> take this number to the <b>Tax Table</b> tab.'},
+ {l:'16', t:'Tax (see instructions — use the Tax Table)', src:['table','table'], f:g=>tableTax(g('15')),
+  hint:()=>'Open the <b>Tax Table</b> tab and type your line 15 amount. Find the row where line 15 is <b>at least</b> the first number but <b>less than</b> the second. Then read across to the <b>Single</b> column.',
+  traps:(v,g)=>[[tableTax(g('15'),'mfj'),'You read the Married filing jointly column. Use the Single column.'],[tableTax(g('15'),'hoh'),'You read the Head of household column. Use the Single column.']]},
+ {l:'17', t:'Amount from Schedule 2, line 3', src:null, base:()=>0, hint:()=>'You don\'t need Schedule 2. Type <b>0</b>.'},
+ {l:'18', t:'Add lines 16 and 17', f:g=>g('16')+g('17'), hint:()=>'Line 16 + line 17.'},
+ {l:'19', t:'Child tax credit or credit for other dependents', src:null, base:()=>0, hint:()=>'You have no children or dependents, so you get no child tax credit. Type <b>0</b>.'},
+ {l:'20', t:'Amount from Schedule 3, line 8', src:null, base:()=>0, hint:()=>'No Schedule 3 credits for you. Type <b>0</b>.'},
+ {l:'21', t:'Add lines 19 and 20', f:g=>g('19')+g('20'), hint:()=>'Line 19 + line 20.'},
+ {l:'22', t:'Subtract line 21 from line 18. If zero or less, enter -0-', f:g=>Math.max(0,g('18')-g('21')), hint:()=>'Line 18 minus line 21.'},
+ {l:'23', t:'Other taxes, including self-employment tax, from Schedule 2', src:null, base:()=>0, hint:()=>'You\'re an employee, not self-employed. Type <b>0</b>.'},
+ {l:'24', t:'Add lines 22 and 23. This is your <b>total tax</b>', f:g=>g('22')+g('23'),
+  hint:()=>'Line 22 + line 23. This is how much tax you <b>owe for the whole year</b>. Keep it in mind — you\'ll compare it to line 33.'},
+
+ {sec:'Payments'},
+ {l:'25a', t:'Federal income tax withheld from Form(s) W-2', src:['w2','b2'], base:v=>R(v.w2.b2),
+  hint:v=>`Look at <b>W-2 box 2</b> ("Federal income tax withheld"). This is tax you already paid out of each paycheck.${v.w2.b17?' <br>⚠️ Don\'t use box 17 — that\'s <b>state</b> tax, not federal.':''}`,
+  traps:v=>[[v.w2.b17||-1,'That\'s box 17 — STATE income tax (paid to Massachusetts). Form 1040 is FEDERAL, so use box 2.'],[v.w2.b4,'That\'s box 4, Social Security tax. Use box 2, federal income tax withheld.'],[v.w2.b6,'That\'s box 6, Medicare tax. Use box 2.'],[v.w2.b1,'That\'s box 1, your wages. Use box 2, the tax withheld.']]},
+ {l:'25b', t:'Federal income tax withheld from Form(s) 1099', src:['int','b4'], base:v=>R(v.int.b4),
+  hint:v=>v.int.b4?`Look at <b>1099-INT box 4</b> ("Federal income tax withheld"). The bank already sent this to the IRS for you. Round to whole dollars.`:'Look at <b>1099-INT box 4</b> ("Federal income tax withheld"). It\'s blank, so type <b>0</b>.',
+  traps:v=>[[v.int.b1,'That\'s box 1, your interest. Line 25b is tax WITHHELD — box 4.']]},
+ {l:'25c', t:'Other forms', src:null, base:()=>0, hint:()=>'No other forms withheld tax. Type <b>0</b>.'},
+ {l:'25d', t:'Add lines 25a through 25c', f:g=>g('25a')+g('25b')+g('25c'), hint:()=>'Line 25a + 25b + 25c.'},
+ {l:'26', t:'2026 estimated tax payments', src:null, base:()=>0, hint:()=>'Estimated payments are for self-employed people who pay the IRS during the year. You didn\'t. Type <b>0</b>.'},
+ {l:'27–31', t:'Earned income credit, additional child tax credit, education credit, other refundable credits', na:true},
+ {l:'32', t:'Add lines 27 through 31. These are your total other payments and refundable credits', src:null, base:()=>0,
+  hint:()=>'Lines 27–31 don\'t apply to you (no children, not in college). So line 32 is <b>0</b>.'},
+ {l:'33', t:'Add lines 25d, 26, and 32. These are your <b>total payments</b>', f:g=>g('25d')+g('26')+g('32'),
+  hint:()=>'Line 25d + 26 + 32. This is how much tax you <b>already paid</b> during the year.'},
+
+ {sec:'Refund', note:'Direct deposit? Fill in 35b, 35c, and 35d.'},
+ {l:'34', t:'If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you <b>overpaid</b>', f:g=>Math.max(0,g('33')-g('24')),
+  hint:()=>'Compare <b>line 33</b> (what you paid) to <b>line 24</b> (what you owe). <br>• If 33 is <b>bigger</b>: you overpaid! Line 34 = line 33 − line 24. <br>• If 33 is <b>smaller</b>: you didn\'t overpay. Type <b>0</b>.'},
+ {l:'35a', t:'Amount of line 34 you want <b>refunded to you</b>', f:g=>g('34'), hint:()=>'You want all of your overpayment back, so this is the <b>same as line 34</b>. (If line 34 is 0, this is 0 too.)'},
+ {bank:true},
+ {l:'36', t:'Amount of line 34 you want applied to your 2027 estimated tax', src:null, base:()=>0, hint:()=>'You want your whole refund as money in the bank, not saved for next year. Type <b>0</b>.'},
+
+ {sec:'Amount You Owe'},
+ {l:'37', t:'Subtract line 33 from line 24. This is the <b>amount you owe</b>', f:g=>Math.max(0,g('24')-g('33')),
+  hint:()=>'Compare again: <br>• If line <b>24</b> (tax) is bigger than line <b>33</b> (paid): you owe! Line 37 = 24 − 33. <br>• If you got a refund on line 34, type <b>0</b> here.'},
+ {l:'38', t:'Estimated tax penalty', src:null, base:()=>0, hint:()=>'No penalty for this practice. Type <b>0</b>.'},
+ {sign:true}
+];
+const MLINES = LINES.filter(x=>x.l && !x.na).map(x=>{x.id=x.id||x.l;return x;});
+
+/* Text / choice fields */
+const norm = s => (s||'').toLowerCase().replace(/[.,#]/g,'').replace(/\s+/g,' ').trim();
+const digits = s => (s||'').replace(/\D/g,'');
+const ABBR = {street:'st',lane:'ln',road:'rd',avenue:'ave',drive:'dr',apartment:'apt',newhampshire:'nh'};
+const normAddr = s => norm(s).split(' ').map(w=>ABBR[w]||w).join(' ');
+const TFIELDS = {
+ fn:{lab:'Your first name and middle initial', ok:(s,v)=>[norm(v.first),norm(v.first+' '+v.mi)].includes(norm(s)), key:v=>v.first+' '+v.mi, src:['w2','e'], hint:v=>'Your name is on your <b>W-2, box e</b>. Type your first name and middle initial (no last name here).'},
+ ln:{lab:'Last name', ok:(s,v)=>norm(s)===norm(v.last), key:v=>v.last, src:['w2','e'], hint:()=>'Your last name is on <b>W-2 box e</b>.'},
+ ssn:{lab:'Your social security number', ok:(s,v)=>digits(s)===digits(v.ssn), key:v=>v.ssn, src:['w2','a'], hint:()=>'Your full Social Security number is in <b>W-2 box a</b>. (The 1099-INT hides most of it with stars — that\'s normal for privacy.) These are fake numbers that start with 000.'},
+ addr:{lab:'Home address (number and street)', ok:(s,v)=>normAddr(s)===normAddr(v.addr), key:v=>v.addr, src:['w2','f'], hint:()=>'Your street address is in <b>W-2 box f</b> (and on your Info card). Put the apartment number in the next box, not here.'},
+ apt:{lab:'Apt. no.', ok:(s,v)=>norm(s).replace(/^apt ?/,'')===norm(v.apt), key:v=>v.apt||'(blank)', src:['w2','f'], hint:v=>v.apt?'Your address has an apartment number — look at <b>W-2 box f</b>.':'Your address has no apartment number, so <b>leave this blank</b>.'},
+ city:{lab:'City, town, or post office', ok:(s,v)=>norm(s)===norm(v.city), key:v=>v.city, src:['w2','f'], hint:()=>'City is in <b>W-2 box f</b>.'},
+ st:{lab:'State', ok:(s,v)=>normAddr(s).replace(/ /g,'')===norm(v.st)||norm(s)==='new hampshire', key:v=>v.st, src:['w2','f'], hint:()=>'Use the two-letter abbreviation from <b>W-2 box f</b>. Careful: this is where you LIVE, not where your employer is.'},
+ zip:{lab:'ZIP code', ok:(s,v)=>digits(s)===v.zip, key:v=>v.zip, src:['w2','f'], hint:()=>'ZIP code is in <b>W-2 box f</b>.'},
+ fs:{lab:'Filing Status', ok:s=>s==='single', key:()=>'Single', src:['scn','who'], hint:()=>'Read your Info card: you are <b>not married</b> and have <b>no children</b>. That makes you <b>Single</b>. (Head of household needs a qualifying child or relative living with you.)'},
+ da:{lab:'Digital Assets', ok:s=>s==='no', key:()=>'No', src:['scn','who'], hint:()=>'Did you buy, sell, or get paid in crypto or other digital assets? Your Info card says no — check <b>No</b>.'},
+ rt:{lab:'35b Routing number', bank:1, ok:(s,v,refund)=>refund?digits(s)===v.bank.rt:digits(s)==='', key:(v,refund)=>refund?v.bank.rt:'(blank)', src:['bank','rt'],
+     hint:(v,refund)=>refund?'You\'re getting a refund, so fill in direct deposit! The <b>routing number</b> is the <b>first 9-digit number</b> at the bottom-left of your check (between the ⑆ symbols). It tells the IRS which bank.':'You <b>owe</b> money, so there is no refund to deposit. <b>Leave the bank boxes blank.</b>'},
+ at:{lab:'35c Type', bank:1, ok:(s,v,refund)=>refund?s===v.bank.type:!s, key:(v,refund)=>refund?v.bank.type:'(blank)', src:['bank','type'],
+     hint:(v,refund)=>refund?'Is the account <b>checking</b> or <b>savings</b>? It\'s printed on your bank check/info card.':'No refund = leave this blank.'},
+ acct:{lab:'35d Account number', bank:1, ok:(s,v,refund)=>refund?digits(s)===v.bank.acct&&s.replace(/\D/g,'').length===v.bank.acct.length:digits(s)==='', key:(v,refund)=>refund?v.bank.acct:'(blank)', src:['bank','acct'],
+     hint:(v,refund)=>refund?'Your <b>account number</b> is the <b>second number</b> at the bottom of the check (after the routing number). Type <b>every</b> digit — including zeros at the start!':'No refund = leave this blank.'},
+ occ:{lab:'Your occupation', ok:(s,v)=>norm(s).includes(norm(v.occ).split(' ')[0]), key:v=>v.occ, src:['scn','who'], hint:()=>'What is your job? It\'s on your Info card.'},
+ sig:{lab:'Your signature (type your pretend name)', ok:(s,v)=>norm(s).includes(norm(v.last))&&norm(s).includes(norm(v.first)), key:v=>v.first+' '+v.last, src:['scn','who'], hint:()=>'Sign as the person on the return — type the pretend taxpayer\'s first and last name. A return isn\'t valid until it\'s signed!'},
+ date:{lab:'Date', ok:s=>digits(s).length>=4, key:()=>'any date', src:null, hint:()=>'Type today\'s date. You file in 2027 for the 2026 tax year (deadline: April 15, 2027).'}
+};
+
+/* ===================================================================
+   STATE
+   =================================================================== */
+let ver = localStorage.getItem('t1040-ver') || 'A';
+let st = load();
+let graded = null; // results from last check
+function load(){ try{return JSON.parse(localStorage.getItem('t1040-'+ver))||{a:{},checks:0,best:null};}catch{return {a:{},checks:0,best:null};} }
+function save(){ localStorage.setItem('t1040-'+ver, JSON.stringify(st)); localStorage.setItem('t1040-ver',ver); }
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parseMoney(s){ if(s==null) return null; s=String(s).trim(); if(!s) return null; const neg=/^\(.*\)$|^-/.test(s); const n=parseFloat(s.replace(/[^0-9.]/g,'')); return isNaN(n)?NaN:(neg?-n:n); }
+
+/* answer key for a version */
+function keyFor(v){
+  const k={};
+  const g=id=>k[id]??0;
+  for(const L of MLINES){ k[L.id] = L.f ? L.f(g) : L.base(v); }
+  return k;
+}
+
+/* ===================================================================
+   RENDER FORM
+   =================================================================== */
+function hb(id){return `<button class="hbtn" type="button" data-h="${id}" aria-label="Hint">💡</button>`;}
+function tfield(id,cls){const F=TFIELDS[id];return `<div class="fld ${cls}" data-g="${id}"><label for="f-${id}"><span>${F.lab}</span>${hb(id)}</label><input type="text" id="f-${id}" data-t="${id}" autocomplete="off" spellcheck="false"></div>`;}
+function renderForm(){
+  let h='';
+  // header / identity
+  h+=`<div class="idgrid">
+   <div class="c12 chkwrap" data-g="fs" style="border-bottom:1px solid #c9ced8;position:relative"><div class="grp" style="border:0"><div class="gt"><b>Filing Status</b> Check only one box.
+     <div class="chk">${[['single','Single'],['mfj','Married filing jointly'],['mfs','Married filing separately (MFS)'],['hoh','Head of household (HOH)'],['qss','Qualifying surviving spouse (QSS)']].map(([val,t])=>`<label><input type="radio" name="fs" value="${val}" data-r="fs">${t}</label>`).join('')}</div></div>${hb('fs')}</div></div>
+   ${tfield('fn','c5')}${tfield('ln','c4')}${tfield('ssn','c3')}
+   <div class="fld c5" style="color:#8a91a0;background:#f6f7f9"><label><span>If joint return, spouse's first name and middle initial</span></label><div style="height:24px"></div></div>
+   <div class="fld c4" style="color:#8a91a0;background:#f6f7f9"><label><span>Last name</span></label></div>
+   <div class="fld c3" style="color:#8a91a0;background:#f6f7f9"><label><span>Spouse's social security number</span></label></div>
+   ${tfield('addr','c9')}${tfield('apt','c3')}
+   ${tfield('city','c6')}${tfield('st','c3')}${tfield('zip','c3')}
+   <div class="c12 chkwrap" data-g="da" style="position:relative"><div class="grp" style="border:0"><div class="gt"><b>Digital Assets</b> At any time during 2026, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)?
+     <div class="chk"><label><input type="radio" name="da" value="yes" data-r="da">Yes</label><label><input type="radio" name="da" value="no" data-r="da">No</label></div></div>${hb('da')}</div></div>
+   <div class="c12" style="padding:6px;font-size:12.5px;color:#8a91a0;background:repeating-linear-gradient(135deg,#fafbfc 0 6px,#f2f4f7 6px 12px);border-top:1px solid #c9ced8"><b>Dependents</b> — You have no dependents. Leave this section empty.</div>
+  </div>`;
+  // sections
+  let open=false;
+  for(const L of LINES){
+    if(L.sec){
+      if(open) h+='</div></div>';
+      h+=`<div class="sec"><div class="sname">${L.sec}${L.note?`<small>${L.note}</small>`:''}${L.std?`<div class="sdbox" data-box="std:std"><b>Standard Deduction for—</b><br>• Single or Married filing separately, <b>$16,100</b><br>• Married filing jointly or Qualifying surviving spouse, <b>$32,200</b><br>• Head of household, <b>$24,150</b></div>`:''}</div><div class="sbody">`;
+      open=true; continue;
+    }
+    if(L.na){ h+=`<div class="row na"><span class="ln">${L.l}</span><span class="lt">${L.t} <em>— doesn't apply to you. Skip.</em></span><span class="bn"></span><span class="naamt"></span><span></span></div>`; continue; }
+    if(L.bank){
+      h+=`<div class="row" data-g="rt" style="grid-template-columns:48px minmax(0,1fr) 210px 26px"><span class="ln">▶ 35b</span><span class="lt">Routing number</span><input class="amt" type="text" inputmode="numeric" data-t="rt" id="f-rt" style="text-align:left;letter-spacing:.12em" maxlength="12">${hb('rt')}</div>
+      <div class="row chkwrap" data-g="at" style="grid-template-columns:48px minmax(0,1fr) 210px 26px"><span class="ln">▶ 35c</span><span class="lt">Type:</span><span class="chk" style="padding:4px 8px"><label><input type="radio" name="at" value="checking" data-r="at">Checking</label><label><input type="radio" name="at" value="savings" data-r="at">Savings</label></span>${hb('at')}</div>
+      <div class="row" data-g="acct" style="grid-template-columns:48px minmax(0,1fr) 210px 26px"><span class="ln">▶ 35d</span><span class="lt">Account number</span><input class="amt" type="text" inputmode="numeric" data-t="acct" id="f-acct" style="text-align:left;letter-spacing:.12em" maxlength="17">${hb('acct')}</div>`;
+      continue;
+    }
+    if(L.sign){
+      h+='</div></div>'; open=false;
+      h+=`<div class="sec" style="border-bottom:0"><div class="sname">Sign Here<small>Under penalties of perjury, I declare that I have examined this return and to the best of my knowledge and belief, it is true, correct, and complete.</small></div><div class="sbody"><div class="idgrid" style="border-bottom:0">${tfield('sig','c6')}${tfield('date','c3')}${tfield('occ','c3')}</div></div></div>`;
+      continue;
+    }
+    h+=`<div class="row" data-g="${L.id}"><span class="ln">${L.l}</span><span class="lt">${L.t}</span><span class="bn">${L.id}</span><input class="amt" type="text" inputmode="decimal" data-m="${L.id}" id="f-${L.id}" aria-label="Line ${L.l}">${hb(L.id)}</div>`;
+  }
+  if(open) h+='</div></div>';
+  $('#formBody').innerHTML=h;
+}
+
+/* ===================================================================
+   RENDER DOCUMENTS
+   =================================================================== */
+function box(id,label,val,cls=''){
+  const show = val===''||val==null ? '' : (typeof val==='number'? money2(val) : val);
+  return `<div class="box ${cls}" data-box="${id}"><div class="bl">${label}</div><div class="bv">${esc(show)}</div></div>`;
+}
+function renderDocs(){
+  const v=V[ver], w=v.w2, i=v.int, b=v.bank;
+  $('[data-p=scn]').innerHTML=`<div class="scn"><h3>${v.label}: You are ${v.first} ${v.mi}. ${v.last}</h3>
+    <p>${v.story}</p>
+    <div class="box" data-box="scn:who" style="border:0;min-height:0;padding:0"><dl class="card">
+      <dt>Name</dt><dd>${v.first} ${v.mi}. ${v.last}</dd>
+      <dt>Age</dt><dd>${v.age}</dd>
+      <dt>Job</dt><dd>${v.occ}</dd>
+      <dt>Married?</dt><dd>No</dd>
+      <dt>Children / dependents</dt><dd>None</dd>
+      <dt>Can someone claim you?</dt><dd>No — you support yourself</dd>
+      <dt>Crypto / digital assets</dt><dd>None</dd>
+      <dt>Home address</dt><dd>${v.addr}${v.apt?', Apt '+v.apt:''}, ${v.city}, ${v.st} ${v.zip}</dd>
+      <dt>Tax forms you received</dt><dd>1 Form W-2, 1 Form 1099-INT</dd>
+    </dl></div>
+    <p><b>Rules for this practice:</b></p>
+    <ul><li>Round every amount to <b>whole dollars</b>.</li><li>If a white box doesn't apply to you, type <b>0</b>.</li><li>Ignore any credits (like the Earned Income Credit) — you don't qualify for them in this practice.</li><li>Only give bank info if you get a <b>refund</b>.</li></ul></div>`;
+
+  $('[data-p=w2]').innerHTML=`<div class="doc"><div class="wm">PRACTICE ONLY<br>NOT A REAL W-2</div>
+   <div class="w2">
+     ${box('w2:a','<b>a</b> Employee\'s social security number',v.ssn)}
+     ${box('w2:b1','<b>1</b> Wages, tips, other compensation',w.b1)}
+     ${box('w2:b2','<b>2</b> Federal income tax withheld',w.b2)}
+     ${box('w2:b','<b>b</b> Employer identification number (EIN)',w.ein)}
+     ${box('w2:b3','<b>3</b> Social security wages',w.b3)}
+     ${box('w2:b4','<b>4</b> Social security tax withheld',w.b4)}
+     ${box('w2:c','<b>c</b> Employer\'s name, address, and ZIP code',w.emp,'tall')}
+     ${box('w2:b5','<b>5</b> Medicare wages and tips',w.b5)}
+     ${box('w2:b6','<b>6</b> Medicare tax withheld',w.b6)}
+     ${box('w2:b7','<b>7</b> Social security tips','')}
+     ${box('w2:b8','<b>8</b> Allocated tips','')}
+     ${box('w2:d','<b>d</b> Control number',w.ctrl)}
+     ${box('w2:b9','<b>9</b> ','')}
+     ${box('w2:b10','<b>10</b> Dependent care benefits','')}
+     ${box('w2:e','<b>e</b> Employee\'s first name and initial &nbsp;&nbsp; Last name',`${v.first} ${v.mi}     ${v.last}`)}
+     ${box('w2:b11','<b>11</b> Nonqualified plans','')}
+     ${box('w2:b12','<b>12a</b> See instructions for box 12 &nbsp;(Code | Amount)',w.b12)}
+     ${box('w2:f','<b>f</b> Employee\'s address and ZIP code',`${v.addr}${v.apt?' Apt '+v.apt:''}\n${v.city}, ${v.st} ${v.zip}`,'tall')}
+     ${box('w2:b13','<b>13</b> Statutory employee · Retirement plan · Third-party sick pay',w.b13?'☐   ☒   ☐':'☐   ☐   ☐')}
+     ${box('w2:b14','<b>14</b> Other','')}
+   </div>
+   <div style="display:grid;grid-template-columns:.6fr 1.4fr 1fr 1fr 1fr 1fr">
+     ${box('w2:b15','<b>15</b> State · Employer\'s state ID no.',w.b15)}
+     ${box('w2:b16','<b>16</b> State wages, tips, etc.',w.b16)}
+     ${box('w2:b17','<b>17</b> State income tax',w.b17)}
+     ${box('w2:b18','<b>18</b> Local wages','')}
+     ${box('w2:b19','<b>19</b> Local income tax','')}
+     ${box('w2:b20','<b>20</b> Locality name','')}
+   </div>
+   <div class="foot"><span class="fname"><small>Form</small> <b>W-2</b> Wage and Tax Statement</span><span class="fy">2026</span><small>Copy B—To Be Filed With Employee's FEDERAL Tax Return.<br>Department of the Treasury—Internal Revenue Service</small></div>
+  </div>
+  <p class="small">📌 <b>Box 1</b> = wages that get income tax. <b>Box 2</b> = federal income tax already taken out of your paychecks. Boxes 3–6 are Social Security &amp; Medicare (FICA) — they do <b>not</b> go on Form 1040. Boxes 15–17 are for your <b>state</b> return.</p>`;
+
+  $('[data-p=int]').innerHTML=`<div class="doc"><div class="wm">PRACTICE ONLY<br>NOT A REAL 1099</div>
+   <div class="i99">
+     ${box('int:payer','PAYER\'S name, street address, city or town, state or province, country, ZIP',i.payer,'tall')}
+     ${box('int:rtn','Payer\'s RTN (optional)','')}
+     <div class="box" style="display:flex;flex-direction:column;justify-content:center;text-align:center"><b style="font:700 16px Lexend">Form 1099-INT</b><span style="font:700 18px Lexend">2026</span><span class="bl">Interest Income</span></div>
+     ${box('int:b1','<b>1</b> Interest income',i.b1)}
+     ${box('int:b2','<b>2</b> Early withdrawal penalty','')}
+     ${box('int:ptin','PAYER\'S TIN',i.ptin)}
+     ${box('int:rtin','RECIPIENT\'S TIN','***-**-'+v.ssn.slice(-4))}
+     ${box('int:b3','<b>3</b> Interest on U.S. Savings Bonds and Treasury obligations','')}
+     ${box('int:rname','RECIPIENT\'S name',`${v.first} ${v.mi}. ${v.last}`,'tall')}
+     ${box('int:b4','<b>4</b> Federal income tax withheld',i.b4||'')}
+     ${box('int:b5','<b>5</b> Investment expenses','')}
+     ${box('int:b6','<b>6</b> Foreign tax paid','')}
+     ${box('int:raddr','Street address (including apt. no.) · City, state, ZIP',`${v.addr}${v.apt?' Apt '+v.apt:''}\n${v.city}, ${v.st} ${v.zip}`)}
+     ${box('int:b8','<b>8</b> Tax-exempt interest','')}
+     ${box('int:b9','<b>9</b> Specified private activity bond interest','')}
+     ${box('int:acct','Account number (see instructions)','')}
+     ${box('int:b10','<b>10</b> Market discount','')}
+     ${box('int:b11','<b>11</b> Bond premium','')}
+   </div>
+   <div class="foot"><span class="fname"><small>Form</small> <b>1099-INT</b> Copy B For Recipient</span><small>This is important tax information and is being furnished to the IRS.<br>Department of the Treasury—Internal Revenue Service</small></div>
+  </div>
+  <p class="small">📌 <b>Box 1</b> = interest your bank paid you (goes on line 2b). <b>Box 4</b> = federal tax the bank held back (goes on line 25b). Notice the bank hides most of your SSN for privacy.</p>`;
+
+  $('[data-p=bank]').innerHTML=`<p class="small" style="margin-top:0">Your bank gave you this sample check / direct-deposit info. <b>Only use it if you are getting a refund.</b></p>
+   <div class="check">
+     <div class="r1"><div><b>${v.first} ${v.mi}. ${v.last}</b><br>${v.addr}${v.apt?' Apt '+v.apt:''}<br>${v.city}, ${v.st} ${v.zip}</div><div style="text-align:right">No. ${b.chk}<br>Date ________</div></div>
+     <div class="lineu">Pay to the order of</div>
+     <div class="r1"><span class="bank">${b.name}</span><span>Memo ____________</span></div>
+     <div class="micr"><span data-box="bank:rt" class="box" style="border:0;min-height:0">⑆${b.rt}⑆</span><span data-box="bank:acct" class="box" style="border:0;min-height:0">${b.acct}⑈</span><span>${b.chk==='—'?'':b.chk}</span></div>
+     <div class="lab"><span>↑ Routing number (9 digits)</span><span>↑ Account number</span><span>↑ Check number</span></div>
+   </div>
+   <div class="box" data-box="bank:type" style="background:#fff;border-radius:8px;border:1px solid #cfd5df;margin:0"><div class="bl">Account type</div><div class="bv" style="font-family:Inter;font-weight:700;text-transform:capitalize">${b.type} account</div></div>
+   <p class="small">⚠️ These are fake practice numbers. Never share your real bank numbers on a website you don't trust.</p>`;
+
+  $('[data-p=table]').innerHTML=`<div class="ttool box" data-box="table:table" style="border:1px solid #cfd5df">
+     <h3>2026 Tax Table</h3>
+     <p class="small" style="margin:0 0 8px">The IRS says: if your taxable income (line 15) is <b>under $100,000</b>, use the Tax Table to find your tax. Type your line 15 amount to jump to that part of the table.</p>
+     <label>Line 15 amount: $ <input id="ttIn" inputmode="numeric" placeholder="e.g. 18,240"></label>
+     <div id="ttOut"></div>
+   </div>`;
+  $('#ttIn').addEventListener('input',drawTable);
+  drawTable();
+}
+function drawTable(){
+  const x=parseMoney($('#ttIn').value);
+  if(x==null||isNaN(x)||x<0){ $('#ttOut').innerHTML='<p class="small">Type a number above to see the table.</p>'; return; }
+  if(x>=100000){ $('#ttOut').innerHTML='<p class="small">$100,000 or more uses the Tax Computation Worksheet, not this table. (Check your line 15 — it should be much smaller!)</p>'; return; }
+  const [lo,hi]=tableRow(Math.floor(x)); const w=hi-lo;
+  let rows='';
+  for(let k=-5;k<=5;k++){
+    const a=lo+k*w, bnd=a+w; if(a<0) continue;
+    const here=k===0;
+    rows+=`<tr class="${here?'here':''}"><td>${a.toLocaleString()}</td><td>${bnd.toLocaleString()}</td><td class="sing">${tableTax(a).toLocaleString()}</td><td>${tableTax(a,'mfj').toLocaleString()}</td><td>${tableTax(a,'mfs').toLocaleString()}</td><td>${tableTax(a,'hoh').toLocaleString()}</td></tr>`;
+  }
+  $('#ttOut').innerHTML=`<table class="tt"><thead><tr><th colspan="2">If line 15 (taxable income) is—</th><th colspan="4">And you are—</th></tr>
+   <tr><th>At least</th><th>But less than</th><th>Single</th><th>Married filing jointly *</th><th>Married filing sepa­rately</th><th>Head of a house­hold</th></tr>
+   <tr><th colspan="2"></th><th colspan="4">Your tax is—</th></tr></thead><tbody>${rows}</tbody></table>
+   <p class="small">* This column must also be used by a qualifying surviving spouse. The highlighted row contains $${Math.floor(x).toLocaleString()} — now pick the right <b>column</b>!</p>`;
+}
+
+/* ===================================================================
+   INTERACTION
+   =================================================================== */
+function showDoc(d){
+  $$('#dtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===d));
+  $$('#dpanes section').forEach(s=>s.hidden=s.dataset.p!==d);
+}
+function flash(src){
+  if(!src) return;
+  const [d,b]=src;
+  if(d==='std'){ const el=$('[data-box="std:std"]'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); el.scrollIntoView({block:'nearest',behavior:'smooth'}); el.style.position='relative'; el.classList.add('box'); return; }
+  showDoc(d);
+  const el=$(`[data-box="${d}:${b}"]`); if(!el) return;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function refundNow(){ return keyFor(V[ver])['34']>0; }
+function showHint(id){
+  const v=V[ver], L=MLINES.find(x=>x.id===id), F=TFIELDS[id];
+  let title, text, src;
+  if(L){ title='Line '+L.l; text=L.hint(v); src=L.src; }
+  else { title=F.lab; text=F.hint(v, studentRefund()); src=F.src; }
+  const h=$('#hint'); h.hidden=false;
+  h.innerHTML=`<h4>💡 Hint — ${title}</h4><p>${text}</p>`;
+  $('#dpanes').scrollTop=0;
+  if(src) setTimeout(()=>flash(src),50);
+}
+/* Does the STUDENT's own work say refund? (falls back to key) */
+function studentRefund(){
+  const a=parseMoney(st.a['24']), b=parseMoney(st.a['33']);
+  if(a!=null&&b!=null&&!isNaN(a)&&!isNaN(b)) return b>a;
+  return null;
+}
+function updateCoach(){
+  const c=$('#coach'), a=parseMoney(st.a['24']), b=parseMoney(st.a['33']), t=parseMoney(st.a['15']);
+  c.className='coach';
+  if(a!=null&&b!=null&&!isNaN(a)&&!isNaN(b)){
+    if(b>a){ c.classList.add('refund'); c.innerHTML=`<b>🎉 Refund!</b> Your payments (line 33: $${b.toLocaleString()}) are <b>more</b> than your tax (line 24: $${a.toLocaleString()}). You paid too much during the year, so the IRS will <b>pay you back</b> the difference. (How much? That's line 34: subtract!)<br>→ Fill in <b>34</b> and <b>35a</b>, add your bank info in <b>35b–35d</b> (Bank Check tab), and type <b>0</b> on line <b>37</b>.`; }
+    else if(a>b){ c.classList.add('owe'); c.innerHTML=`<b>💸 You owe.</b> Your tax (line 24: $${a.toLocaleString()}) is <b>more</b> than what you paid (line 33: $${b.toLocaleString()}). Not enough was withheld from your paychecks, so you <b>owe money</b>. (How much? That's line 37: subtract!)<br>→ Type <b>0</b> on lines <b>34</b> and <b>35a</b>, <b>leave the bank boxes blank</b>, and put the amount on line <b>37</b>.`; }
+    else { c.innerHTML='<b>Even!</b> Your payments exactly match your tax. No refund and nothing owed — lines 34, 35a, and 37 are all 0.'; }
+  } else if(t!=null&&!isNaN(t)&&parseMoney(st.a['16'])==null){
+    c.innerHTML=`<b>Next:</b> You found your taxable income ($${t.toLocaleString()}). Open the <b>Tax Table</b> tab to find the tax on line 16.`;
+  } else {
+    c.innerHTML='<b>Big question:</b> Will you get a <b>refund</b> or <b>owe</b> money? You\'ll find out when you compare <b>line 24</b> (tax you owe for the year) to <b>line 33</b> (tax you already paid). Keep going!';
+  }
+}
+function fillInputs(){
+  $$('[data-m]').forEach(i=>i.value=st.a[i.dataset.m]??'');
+  $$('[data-t]').forEach(i=>i.value=st.a[i.dataset.t]??'');
+  $$('[data-r]').forEach(i=>i.checked=st.a[i.dataset.r]===i.value);
+  $('#sname').value=st.student||localStorage.getItem('t1040-name')||'';
+}
+function bind(){
+  document.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.dataset.m){st.a[t.dataset.m]=t.value;}
+    else if(t.dataset.t){st.a[t.dataset.t]=t.value;}
+    else if(t.dataset.r){st.a[t.dataset.r]=t.value;}
+    else if(t.id==='sname'){st.student=t.value;localStorage.setItem('t1040-name',t.value);}
+    else return;
+    const row=t.closest('[data-g]'); if(row&&graded){row.classList.remove('ok','bad','ft');row.querySelector(':scope>.mark')?.remove();row.querySelector(':scope>.fbk')?.remove();}
+    save(); updateCoach();
+  });
+  // round on blur
+  document.addEventListener('focusout',e=>{
+    const t=e.target; if(!t.dataset||!t.dataset.m) return;
+    const n=parseMoney(t.value); if(n!=null&&!isNaN(n)&&t.value.trim()!==''){ /* leave what they typed; just tidy commas */ t.value=Number.isInteger(n)?n.toLocaleString('en-US'):t.value; st.a[t.dataset.m]=t.value; save(); }
+  });
+  document.addEventListener('click',e=>{
+    const h=e.target.closest('[data-h]'); if(h){e.preventDefault();showHint(h.dataset.h);}
+  });
+  $('#dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDoc(b.dataset.d);});
+  $('#vers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===ver)return;ver=b.dataset.v;localStorage.setItem('t1040-ver',ver);st=load();graded=null;setup();});
+  $('#hintsOn').addEventListener('change',e=>{document.body.classList.toggle('nohints',!e.target.checked);$('#hint').hidden=true;});
+  $('#checkBtn').addEventListener('click',()=>{grade(true);});
+  $('#repBtn').addEventListener('click',()=>{grade(false);openReport();});
+  $('#resetBtn').addEventListener('click',()=>{if(confirm('Erase everything on '+V[ver].label+' and start over?')){st={a:{},checks:0,best:null,student:st.student};save();graded=null;setup();}});
+  $('#closeRep').addEventListener('click',()=>$('#report').hidden=true);
+  $('#printBtn').addEventListener('click',()=>{document.body.classList.add('printing');window.print();document.body.classList.remove('printing');});
+  $('#startBtn').addEventListener('click',()=>{$('#welcome').hidden=true;localStorage.setItem('t1040-seen','1');$('#sname').focus();});
+}
+
+/* ===================================================================
+   GRADING
+   =================================================================== */
+const TOL=3; // dollars: allows for rounding cents along the way
+function near(a,b,t=TOL){return a!=null&&!isNaN(a)&&Math.abs(a-b)<=t;}
+function grade(paint){
+  const v=V[ver], key=keyFor(v), res=[];
+  const sv=id=>{const n=parseMoney(st.a[id]);return n==null||isNaN(n)?0:n;};
+  // text / choice
+  const stuRefund = studentRefund();
+  const refund = key['34']>0;
+  for(const id of Object.keys(TFIELDS)){
+    const F=TFIELDS[id], s=(st.a[id]||'').trim();
+    let status='bad', msg='';
+    if(F.ok(s,v,refund)){status='ok';}
+    else if(F.bank && stuRefund!==null && stuRefund!==refund && F.ok(s,v,stuRefund)){status='ft';msg='This matches YOUR refund/owe answer, but check lines 24 and 33 — '+(refund?'you should be getting a refund.':'you should owe money.');}
+    else if(!s){msg=F.bank&&!refund?'':'This is blank.';}
+    if(status==='bad'){
+      if(F.bank&&!refund) msg='You owe money this year — there\'s no refund to deposit. Leave the bank boxes blank.';
+      else if(id==='acct'&&digits(s)===v.bank.rt) msg='That\'s the routing number. The account number is the SECOND number on the check.';
+      else if(id==='rt'&&digits(s)===v.bank.acct) msg='That\'s the account number. The routing number is the FIRST 9-digit number.';
+      else if(id==='acct'&&digits(s)===v.bank.acct.replace(/^0+/,'')) msg='Almost! You dropped the zeros at the start. Type every digit.';
+      else if(id==='at'&&s) msg='Check the account type on the Bank Check tab.';
+      else if(id==='fs'&&s==='hoh') msg='Head of household needs a qualifying child or relative living with you. You live on your own.';
+      else if(id==='st'&&norm(s)==='ma') msg='MA is where your employer is. Use the state where YOU live.';
+      else if(!msg) msg='Not quite. Click 💡 for help.';
+    }
+    res.push({id,label:F.lab,status,msg,your:s,key:F.key(v,refund),sec:F.bank?'Refund':'Personal info'});
+  }
+  // money lines
+  let sec='Income';
+  for(const L of LINES){
+    if(L.sec){sec=L.sec;continue;}
+    if(!L.l||L.na) continue;
+    const id=L.id, raw=st.a[id], n=parseMoney(raw), k=key[id];
+    let status='bad', msg='';
+    if(raw==null||String(raw).trim()===''){ msg=k===0?'Blank. If a line doesn\'t apply, type 0.':'This line is blank.'; }
+    else if(isNaN(n)){ msg='Type a number only (like 1234).'; }
+    else if(k===0 ? n===0 : near(n,k)){ status='ok';
+      if(id==='16' && Math.abs(n-tableTax(sv('15')))>1 && near(n,R(taxExact(sv('15'))/100))) msg='OK — but the IRS wants the Tax Table amount when taxable income is under $100,000.';
+    }
+    else {
+      // follow-through: right math on the student's own earlier numbers
+      let ftv=null;
+      if(L.f){ ftv=L.f(sv); if(id==='16'){ const alt=R(taxExact(sv('15'))/100); if(near(n,alt,1)) ftv=alt; } }
+      if(ftv!=null && (ftv===0?n===0:near(n,ftv,1))){ status='ft'; msg='Your math is right, but it uses a wrong number from an earlier line. Fix that line and this one will update.'; }
+      else{
+        const tr=(L.traps?L.traps(v,sv):[]).find(([val])=>near(n,R(val),1)&&val>0);
+        if(tr) msg=tr[1];
+        else if(k===0) msg='This line doesn\'t apply to you — it should be 0. Click 💡.';
+        else if(Math.abs(n*100-Math.round(k))<2 || near(n,k*100,50)) msg='Check your decimal point / rounding.';
+        else msg='Not quite. Click 💡 to see where to look.';
+      }
+    }
+    res.push({id,label:'Line '+L.l,status,msg,your:raw??'',key:k.toLocaleString(),sec});
+  }
+  const pts=res.reduce((s,r)=>s+(r.status==='ok'?1:r.status==='ft'?.5:0),0), pct=Math.round(pts/res.length*100);
+  graded={res,pts,pct,total:res.length,when:new Date()};
+  if(paint){
+    st.checks=(st.checks||0)+1; st.best=Math.max(st.best||0,pct); st.last=pct; save();
+    paintResults();
+  }
+  return graded;
+}
+function paintResults(){
+  $$('[data-g]').forEach(r=>{r.classList.remove('ok','bad','ft');r.querySelector(':scope>.mark')?.remove();r.querySelector(':scope>.fbk')?.remove();});
+  for(const r of graded.res){
+    const row=$(`[data-g="${r.id}"]`); if(!row) continue;
+    row.classList.add(r.status);
+    const m=document.createElement('span');m.className='mark';m.textContent=r.status==='ok'?'✓':r.status==='ft'?'~':'✗';row.appendChild(m);
+    if(r.msg){const f=document.createElement('div');f.className='fbk';f.textContent=r.msg;row.appendChild(f);}
+  }
+  const right=graded.res.filter(r=>r.status==='ok').length;
+  $('#score').textContent=`${graded.pct}% · ${right}/${graded.total} right · check #${st.checks}`;
+  const first=$('.bad,.ft'); if(first) first.scrollIntoView({block:'center',behavior:'smooth'});
+  else { $('#hint').hidden=false; $('#hint').innerHTML='<h4>🏆 Perfect return!</h4><p>Every line is correct. Click <b>Report</b> to print or save your results for your teacher.</p>'; }
+}
+function openReport(){
+  const g=graded, v=V[ver];
+  const name=($('#sname').value||'').trim()||'(no name entered)';
+  const key=keyFor(v), refund=key['34']>0;
+  const sl={ok:'✓ Correct',ft:'~ Follow-through',bad:'✗ Not yet'};
+  const miss=g.res.filter(r=>r.status!=='ok');
+  $('#repBody').innerHTML=`<p><b>Student:</b> ${esc(name)} &nbsp;·&nbsp; <b>${v.label}</b> (taxpayer: ${v.first} ${v.last}) &nbsp;·&nbsp; ${g.when.toLocaleString()}</p>
+   <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="big">${g.pct}%</div>
+   <div>${g.res.filter(r=>r.status==='ok').length} of ${g.total} items correct<br>${g.res.filter(r=>r.status==='ft').length} follow-through (half credit)<br>Times checked: ${st.checks||0} · Best score: ${st.best??'—'}%</div>
+   <div>Student's result: <b>${(()=>{const s=studentRefund();return s===null?'not finished':s?'Refund of $'+(parseMoney(st.a['34'])||0).toLocaleString():'Owes $'+(parseMoney(st.a['37'])||0).toLocaleString();})()}</b></div></div>
+   ${miss.length?`<h3 style="font:700 16px Lexend;margin:16px 0 0">Still to fix</h3><table><tr><th>Item</th><th>Entered</th><th>Status</th><th>Feedback</th></tr>${miss.map(r=>`<tr><td>${esc(r.label)}</td><td class="mono">${esc(r.your||'—')}</td><td class="st-${r.status}">${sl[r.status]}</td><td>${esc(r.msg)}</td></tr>`).join('')}</table>`:'<p style="font-size:18px">🏆 <b>Perfect return — every line correct!</b></p>'}
+   <details style="margin-top:14px"><summary>All items</summary><table><tr><th>Item</th><th>Entered</th><th>Status</th></tr>${g.res.map(r=>`<tr><td>${esc(r.label)}</td><td class="mono">${esc(r.your||'—')}</td><td class="st-${r.status}">${sl[r.status]}</td></tr>`).join('')}</table></details>`;
+  $('#report').hidden=false;
+}
+
+/* ===================================================================
+   SETUP
+   =================================================================== */
+function setup(){
+  $$('#vers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ver));
+  renderForm(); renderDocs(); fillInputs(); showDoc('scn'); $('#hint').hidden=true; updateCoach();
+  $('#score').textContent=st.checks?`Last check: ${st.last}% · best ${st.best}%`:'Not checked yet';
+}
+bind(); setup();
+if(!localStorage.getItem('t1040-seen')) $('#welcome').hidden=false;
+// expose for testing
+window.__t1040={V,keyFor,tableTax,taxExact};
+</script>
+</body>
+</html>
