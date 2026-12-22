@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form 1040 Practice · Printable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="forms.css">
+<style>
+:root{--ink:#14181f;--mut:#555d6b;--line:#1d2330;--soft:#f1f3f6;--red:#c53b37;--amber:#9a6412}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#d9dee6;color:var(--ink);font:11pt/1.4 Inter,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[hidden]{display:none!important}
+
+/* ---------- screen controls ---------- */
+.bar{position:sticky;top:0;z-index:5;background:#16324f;color:#fff;padding:10px 16px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.bar h1{font:700 17px Lexend,sans-serif;margin:0}
+.bar .seg{display:flex;background:rgba(255,255,255,.12);border-radius:9px;padding:3px;flex-wrap:wrap}
+.bar .seg button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:7px;cursor:pointer;font:600 14px Inter}
+.bar .seg button[aria-pressed=true]{background:#fff;color:#16324f}
+.bar .go{border:0;border-radius:9px;padding:8px 16px;font:700 14px Inter;cursor:pointer;background:#f2b632;color:#16324f}
+.bar a{color:#cfe0f3;font-size:13px}
+.bar .note{font-size:12.5px;opacity:.85}
+
+/* ---------- sheets ---------- */
+.sheet{width:8.5in;min-height:11in;margin:18px auto;background:#fff;padding:.5in .55in;box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative}
+.sheet .pfoot{position:absolute;bottom:.25in;left:.55in;right:.55in;display:flex;justify-content:space-between;font-size:8pt;color:#777}
+@page{size:letter;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .sheet{margin:0;box-shadow:none;break-after:page;page-break-after:always;height:11in;overflow:hidden}
+  .sheet:last-child{break-after:auto}
+}
+h2.t{font:700 20pt/1.1 Lexend,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+h3.s{font:700 13pt Lexend,sans-serif;margin:14px 0 6px}
+.sub{color:var(--mut);margin:0 0 10px}
+.namebar{display:flex;gap:18px;margin:8px 0 12px;font-size:10.5pt}
+.namebar span{flex:1;border-bottom:1px solid #333;padding-bottom:2px}
+.namebar span.sm{flex:.45}
+ol.steps{margin:6px 0;padding-left:20px}
+ol.steps li{margin:1px 0}
+.callout{border:1.5px solid #333;border-radius:8px;padding:8px 12px;margin:10px 0}
+.callout.h{border-style:dashed;border-color:var(--amber);background:#fff8e6}
+.callout b.k{color:var(--amber)}
+.tag{display:inline-block;border:1.2px solid #333;border-radius:3px;font:700 7.5pt Inter;padding:0 3px;vertical-align:1px}
+
+/* make the shared document look fit paper */
+.sheet .scn{border:0;padding:0;margin:0}
+.sheet .scn h3{display:none}
+.sheet .scn .card{font-size:9.5pt;line-height:1.3;padding:6px 10px;margin:6px 0}
+.sheet .check .r1{font-size:9pt}
+.sheet .doc{zoom:.9}
+.sheet .check,.sheet [data-box="bank:type"]{zoom:.8}
+.sheet .scn>p,.sheet .scn>ul{display:none}
+.sheet .doctitle{margin:2px 0 3px}
+.sheet .doc{margin-bottom:8px}
+.sheet .box{min-height:36px}
+.sheet .box .bv{font-size:11pt}
+.sheet .small{font-size:8.5pt;color:var(--mut);margin:2px 0 12px}
+.doctitle{font:700 11pt Lexend,sans-serif;margin:4px 0 4px}
+
+/* ---------- 1040 worksheet ---------- */
+.f-head{display:grid;grid-template-columns:auto 1fr auto;border-bottom:3px solid var(--line);padding-bottom:4px;gap:10px;align-items:end}
+.f-head .fno{font:700 9pt Inter}.f-head .fno b{font:700 28pt/1 Lexend,sans-serif;display:block;letter-spacing:-.03em}
+.f-head .ttl{font:700 13pt Inter;line-height:1.2}.f-head .ttl small{display:block;font:500 7.5pt Inter;color:var(--mut)}
+.f-head .yr{font:700 28pt/1 Lexend,sans-serif}
+.practice{font:700 7.5pt Inter;color:var(--red);letter-spacing:.06em;text-align:right;margin-bottom:2px}
+.idg{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1.5px solid var(--line)}
+.idg .f{border-right:1px solid #999;border-bottom:1px solid #999;padding:2px 5px;min-height:.42in;font-size:7.5pt;color:var(--mut);position:relative}
+.idg .f.na{background:#f1f2f4}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c9{grid-column:span 9}.c12{grid-column:span 12}
+.opts{font-size:9pt;color:var(--ink);display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:3px}
+.cb{display:inline-block;width:10px;height:10px;border:1.2px solid #222;margin-right:4px;vertical-align:-1px}
+.sec{display:grid;grid-template-columns:.95in 1fr;border-bottom:1.5px solid var(--line)}
+.sec .sn{font:700 10pt Inter;padding:5px 6px 5px 0;border-right:1px solid var(--line)}
+.sec .sn small{display:block;font:400 7.5pt/1.3 Inter;color:var(--mut);margin-top:4px}
+.sdbox{margin-top:8px;border:1px solid var(--line);padding:4px;font:400 7.5pt/1.3 Inter}
+.row{display:grid;grid-template-columns:.42in 1fr .38in 1.6in;align-items:stretch;border-bottom:1px solid #aaa;min-height:.3in}
+.row:last-child{border-bottom:0}
+.row .ln{font:700 8.5pt Inter;padding:4px 0 0 4px}
+.row .lt{font-size:8.5pt;padding:4px 6px 3px 0;line-height:1.25}
+.row .bn{font:700 8pt Inter;border-left:1px solid var(--line);background:#eef0f3;display:flex;align-items:center;justify-content:center}
+.row .amt{border-left:1px solid var(--line)}
+.row.na{color:#888;background:repeating-linear-gradient(135deg,#fafbfc 0 5px,#eef0f3 5px 10px)}
+.row.na .amt{background:#e4e6ea}
+.colhead{display:grid;grid-template-columns:.42in 1fr .38in 1.6in;font:700 6.5pt Inter;color:var(--mut);text-align:center}
+.colhead span:nth-child(4){text-align:right;padding-right:6px}
+.decide{border:2px solid #222;border-radius:6px;margin:6px 0;padding:6px 10px;font-size:9pt;background:#fbfbfb}
+.decide b.q{font:700 10pt Lexend,sans-serif}
+.decide .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.digits{display:flex;gap:0;border-left:1px solid var(--line);align-items:stretch}
+.digits i{width:.16in;border-right:1px solid #bbb}
+.rowb{display:grid;grid-template-columns:.42in 1.1in 1fr;border-bottom:1px solid #aaa;min-height:.3in;align-items:stretch}
+.rowb .ln{font:700 8.5pt Inter;padding:4px 0 0 4px}.rowb .lt{font-size:8.5pt;padding:4px 0}
+
+/* ---------- tax table ---------- */
+.ttwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+table.tt{border-collapse:collapse;width:100%;font:500 7.6pt "JetBrains Mono",monospace}
+table.tt th,table.tt td{border:1px solid #999;padding:0 3px;text-align:right;height:.158in}
+table.tt th{font:600 6pt/1.15 Inter;background:#eef0f3;text-align:center;height:auto;padding:2px}
+table.tt td.s{font-weight:700}
+table.tt tr.k td{background:#f1f2f4;font:700 7.6pt Inter;text-align:left}
+
+/* ---------- hint sheets & keys ---------- */
+table.hints{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.3}
+table.hints th,table.hints td{border:1px solid #999;padding:3px 5px;vertical-align:top;text-align:left}
+table.hints th{background:#eef0f3;font:700 8pt Inter}
+table.hints td:first-child{font-weight:700;white-space:nowrap}
+table.key{border-collapse:collapse;width:100%;font-size:9pt}
+table.key td,table.key th{border-bottom:1px solid #ddd;padding:2.5px 6px;text-align:left}
+table.key td.a{font:500 9pt "JetBrains Mono",monospace;text-align:right}
+table.key th{font:700 8.5pt Inter;background:#eef0f3}
+.keycols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.result{font:700 13pt Lexend,sans-serif;margin:4px 0 8px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>Form 1040 Practice · Printable</h1>
+  <div class="seg" id="pick" role="group" aria-label="What to print">
+    <button data-p="S">Student packet</button>
+    <button data-p="T">Teacher pack</button>
+  </div>
+  <button class="go" onclick="print()">🖨 Print</button>
+  <span class="note">Print on Letter paper at 100% scale (turn off "Fit to page" and headers/footers).</span>
+  <a href="index.html">← Back to the interactive version</a>
+</div>
+
+<div id="out"></div>
+
+<script src="tax-data.js"></script>
+<script>
+/* The paper activity uses one version. Change to 'B' or 'C' to print a different one. */
+const PRINT_VERSION='A';
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+/* turn on-screen wording into paper wording */
+function paper(html){
+  return String(html)
+    .replace(/\btabs\b/g,'pages').replace(/\btab\b/g,'page')
+    .replace(/(^|[\s>(])([Tt])ype (?=<b>|every|today|the |your|a number)/g,(m,a,t)=>a+(t==='T'?'Write ':'write '))
+    .replace(/Click 💡[^.]*\./g,'');
+}
+const PAPER_HINT = {
+  '16':{h2:'Find your <b>line 15</b> amount in the Tax Table. Find the row it falls in, then read across to the column for <b>your filing status</b>.'}
+};
+const lineById = id => MLINES.find(x=>x.id===id);
+function h1(id){ return paper(TAB[(HL[id]||{t:'form'}).t]); }
+function h2(id){ return paper((PAPER_HINT[id]&&PAPER_HINT[id].h2)||(HL[id]||{}).h2||''); }
+/* every graded item, in the order it appears on the form */
+const TEXT_TOP=['fs','fn','ln','ssn','addr','apt','city','st','zip','da'];
+const TEXT_BANK=['rt','at','acct'];
+const TEXT_SIGN=['sig','date','occ'];
+function itemOrder(){
+  const out=TEXT_TOP.map(id=>({id,label:TFIELDS[id].lab}));
+  for(const L of LINES){
+    if(L.bank){ TEXT_BANK.forEach(id=>out.push({id,label:'Line '+TFIELDS[id].lab})); continue; }
+    if(L.sign){ TEXT_SIGN.forEach(id=>out.push({id,label:TFIELDS[id].lab})); continue; }
+    if(L.l&&!L.na) out.push({id:L.id,label:'Line '+L.l+' · '+L.t.replace(/<[^>]+>/g,'').split('.')[0]});
+  }
+  return out;
+}
+const ITEMS=itemOrder();
+const sheet=(inner,foot)=>`<section class="sheet">${inner}<div class="pfoot"><span>Form 1040 Practice · Practical Math · Tax Year 2026</span><span>${foot||''}</span></div></section>`;
+
+/* ---------- student pages ---------- */
+function pageIntro(v){
+  return sheet(`
+   <h2 class="t">Form 1040 Practice — ${v.label}</h2>
+   <p class="sub">Practical Math · Filing a 2026 federal tax return</p>
+   <div class="namebar"><span>Name:</span><span class="sm">Date:</span><span class="sm">Period:</span></div>
+   <div class="callout"><b>You are ${v.first} ${v.mi}. ${v.last}.</b> ${v.story}</div>
+   ${DOCS.scn(v)}
+   <div class="doctitle">Your Bank Check</div>${DOCS.bank(v)}
+   <h3 class="s">How to do this activity</h3>
+   <ol class="steps">
+     <li>Your packet has: this <b>Your Info</b> page (with your <b>Bank Check</b>), your <b>W-2</b> and <b>1099-INT</b> page, a <b>Tax Table</b> page, the <b>Form 1040</b>, and the <b>hint pages</b>.</li>
+     <li>Fill out the Form 1040 using your documents. Work in pencil.</li>
+     <li><b>Round</b> every amount to whole dollars (49¢ or less round down, 50¢ or more round up).</li>
+     <li><b>Every white box needs a number.</b> If a line doesn't apply to you, write <b>0</b>. Striped gray lines don't apply — skip them.</li>
+     <li>Only fill in bank information if you get a <b>refund</b>. The box after line 33 helps you decide.</li>
+   </ol>
+   <div class="callout h"><b class="k">💡 Stuck? Use the hints.</b><br>
+     The hint pages at the back of your packet have two hints for every line. <b>Hint 1</b> tells you which page to look at. Still stuck? <b>Hint 2</b> tells you which box or line. Try Hint 1 first!</div>
+  `,`${v.label} · page 1`);
+}
+function pageDocs(v){
+  return sheet(`
+   <div class="doctitle">Your Form W-2 (from your employer)</div>${DOCS.w2(v)}
+   <div class="doctitle">Your Form 1099-INT (from your bank)</div>${DOCS.int(v)}
+  `,`${v.label} · page 2`);
+}
+function pageTable(v){
+  const k=keyFor(v)['15'];
+  const start=Math.max(0,Math.floor(k/1000)*1000-2000);
+  const block=s=>{
+    let r='';
+    for(let t=s;t<s+2000;t+=50){
+      if(t%1000===0) r+=`<tr class="k"><td colspan="6">${fmt(t)}</td></tr>`;
+      r+=`<tr><td>${fmt(t)}</td><td>${fmt(t+50)}</td><td class="s">${fmt(tableTax(t))}</td><td>${fmt(tableTax(t,'mfj'))}</td><td>${fmt(tableTax(t,'mfs'))}</td><td>${fmt(tableTax(t,'hoh'))}</td></tr>`;
+    }
+    return `<table class="tt"><thead><tr><th>At least</th><th>But less than</th><th>Single</th><th>Married filing jointly*</th><th>Married filing sepa­rately</th><th>Head of a house­hold</th></tr><tr><th colspan="2">If line 15 (taxable income) is—</th><th colspan="4">And you are— Your tax is—</th></tr></thead><tbody>${r}</tbody></table>`;
+  };
+  return sheet(`
+   <h2 class="t">2026 Tax Table</h2>
+   <p class="sub" style="font-size:9.5pt">If your taxable income (Form 1040, <b>line 15</b>) is under $100,000, use this table to find your tax for <b>line 16</b>. Find the row where line 15 is <b>at least</b> the first number but <b>less than</b> the second, then read across to the column for your filing status. This page shows ${fmt(start)} to ${fmt(start+6000)}. If your line 15 isn't on this page, double-check your math, then ask your teacher.</p>
+   <div class="ttwrap">${block(start)}${block(start+2000)}${block(start+4000)}</div>
+   <p style="font-size:7.5pt;color:#666;margin:4px 0 0">* This column must also be used by a qualifying surviving spouse.</p>
+  `,`${v.label} · page 3`);
+}
+function amtRow(L){
+  if(L.na) return `<div class="row na"><span class="ln">${L.l}</span><span class="lt">${L.t} <i>— doesn't apply to you. Skip.</i></span><span class="bn"></span><span class="amt"></span></div>`;
+  return `<div class="row"><span class="ln">${L.l}</span><span class="lt">${L.t}</span><span class="bn">${L.id}</span><span class="amt"></span></div>`;
+}
+function pages1040(v){
+  const f=(id,cls,extra='')=>`<div class="f ${cls}">${paper(TFIELDS[id].lab).replace('(write your pretend name)','(sign your pretend name)')}${extra}</div>`;
+  let top=`<div class="practice">PRACTICE COPY — NOT FOR FILING</div>
+   <div class="f-head"><div class="fno">Form<b>1040</b></div><div class="ttl">U.S. Individual Income Tax Return<small>Department of the Treasury—Internal Revenue Service · For the year Jan. 1–Dec. 31, 2026</small></div><div class="yr">2026</div></div>
+   <div class="idg">
+    <div class="f c12" style="min-height:0"><b style="color:var(--ink)">Filing Status</b> Check only one box.
+      <div class="opts"><span><i class="cb"></i>Single</span><span><i class="cb"></i>Married filing jointly</span><span><i class="cb"></i>Married filing separately (MFS)</span><span><i class="cb"></i>Head of household (HOH)</span><span><i class="cb"></i>Qualifying surviving spouse (QSS)</span></div></div>
+    ${f('fn','c5')}${f('ln','c4')}${f('ssn','c3')}
+    <div class="f c5 na">If joint return, spouse's first name and middle initial</div><div class="f c4 na">Last name</div><div class="f c3 na">Spouse's social security number</div>
+    ${f('addr','c9')}${f('apt','c3')}
+    ${f('city','c6')}${f('st','c3')}${f('zip','c3')}
+    <div class="f c12" style="min-height:0"><b style="color:var(--ink)">Digital Assets</b> At any time during 2026, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)?
+      <div class="opts"><span><i class="cb"></i>Yes</span><span><i class="cb"></i>No</span></div></div>
+    <div class="f c12 na" style="min-height:0"><b>Dependents</b> — You have no dependents. Leave this section empty.</div>
+   </div>
+   <div class="colhead"><span></span><span></span><span></span><span>Amount (whole dollars)</span></div>`;
+  let pages=[], cur=top, open=false, n=0;
+  const close=()=>{ if(open){cur+='</div></div>';open=false;} };
+  for(const L of LINES){
+    if(L.sec){
+      close();
+      if(L.sec==='Tax and Credits'||L.sec==='Refund'){ pages.push(cur); cur=`<div class="colhead"><span></span><span></span><span></span><span>Amount (whole dollars)</span></div>`; }
+      if(L.sec==='Refund'){
+        cur+=`<div class="decide"><b class="q">⚖️ STOP AND THINK: Refund or owe?</b> Compare <b>line 33</b> (tax you already paid) to <b>line 24</b> (your total tax).
+         <div class="two"><div><i class="cb"></i><b>Line 33 is bigger → REFUND!</b> The IRS pays you back. Fill in lines 34 and 35a, fill in your bank info on 35b–35d, and write <b>0</b> on line 37.</div>
+         <div><i class="cb"></i><b>Line 24 is bigger → YOU OWE.</b> Write <b>0</b> on lines 34 and 35a, <b>leave 35b–35d blank</b>, and put what you owe on line 37.</div></div></div>`;
+      }
+      cur+=`<div class="sec"><div class="sn">${L.sec}${L.note?`<small>${L.note}</small>`:''}${L.std?`<div class="sdbox"><b>Standard Deduction for—</b><br>• Single or Married filing separately, <b>$16,100</b><br>• Married filing jointly or Qualifying surviving spouse, <b>$32,200</b><br>• Head of household, <b>$24,150</b></div>`:''}</div><div>`;
+      open=true; continue;
+    }
+    if(L.bank){
+      const dg=k=>`<span class="digits">${'<i></i>'.repeat(k)}</span>`;
+      cur+=`<div class="rowb"><span class="ln">▶ 35b</span><span class="lt">Routing number</span>${dg(9)}</div>
+            <div class="rowb"><span class="ln">▶ 35c</span><span class="lt">Type:</span><span class="lt" style="border-left:1px solid var(--line);padding-left:8px"><i class="cb"></i>Checking &nbsp;&nbsp; <i class="cb"></i>Savings</span></div>
+            <div class="rowb"><span class="ln">▶ 35d</span><span class="lt">Account number</span>${dg(17)}</div>`;
+      continue;
+    }
+    if(L.sign){
+      close();
+      cur+=`<div class="sec" style="border-bottom:0"><div class="sn">Sign Here<small>Under penalties of perjury, I declare that I have examined this return and to the best of my knowledge and belief, it is true, correct, and complete.</small></div>
+        <div class="idg" style="border-bottom:0">${f('sig','c6')}${f('date','c3')}${f('occ','c3')}</div></div>`;
+      continue;
+    }
+    cur+=amtRow(L);
+  }
+  close(); pages.push(cur);
+  return pages.map((p,i)=>sheet(p,`${v.label} · Form 1040 page ${i+1} of ${pages.length}`)).join('');
+}
+function pageHints(v){
+  const rows=ITEMS.map(it=>`<tr><td>${it.label.split(' · ')[0].replace(/^Line Line/,'Line')}</td><td>${h1(it.id)}</td><td>${h2(it.id)}</td></tr>`).join('');
+  return sheet(`<h2 class="t">💡 Hints</h2>
+   <p class="sub" style="font-size:9pt">Find the line you're stuck on. Try <b>Hint 1</b> first. Still stuck? Read <b>Hint 2</b>. Still stuck after that? Ask your teacher.</p>
+   <table class="hints" data-flow><thead><tr><th>Line</th><th style="width:38%">Hint 1 · Where do I look?</th><th>Hint 2 · Which box or line?</th></tr></thead><tbody>${rows}</tbody></table>`,`${v.label} · Hints`);
+}
+
+/* ---------- teacher pages ---------- */
+function teacherGuide(){
+  return sheet(`<h2 class="t">Teacher Pack — Form 1040 Practice</h2>
+   <p class="sub">Scoring guide and answer key for the printable student packet (${V[PRINT_VERSION].label})</p>
+   <h3 class="s">What's in the student packet</h3>
+   <ol class="steps"><li>Your Info page (scenario, rules, how hints work)</li><li>W-2, 1099-INT and bank check</li><li>Tax Table page (covers the $6,000 range around the correct answer)</li><li>Form 1040 (3 pages)</li><li>Hint pages: Hint 1 (which page) and Hint 2 (which box or line) for every item</li></ol>
+   <h3 class="s">Scoring</h3>
+   <ul>
+     <li>There are <b>55 items</b>: 41 amount lines plus 14 information items (filing status, name, SSN, address, digital assets, bank info, signature, date, occupation). Each is worth <b>1 point</b>.</li>
+     <li><b>Follow-through:</b> if a line is wrong only because it used a wrong number from an earlier line, but the student did the math correctly, give <b>½ point</b>.</li>
+     <li>Allow ±$3 on amounts for rounding cents along the way. Lines whose answer is 0 must say 0.</li>
+     <li>Line 16: the Tax Table amount is the answer. A tax worked out exactly from the brackets (within a few dollars) is also fine.</li>
+     <li>Bank boxes: right numbers if the taxpayer gets a refund; <b>blank</b> if they owe.</li>
+     <li>Score = total points ÷ 55.</li>
+   </ul>
+   <h3 class="s">Common mistakes to look for</h3>
+   <ul>
+     <li>Putting Social Security tax (W-2 box 4) or Medicare tax (box 6) on line 25a instead of box 2, or box 4 on line 6b.</li>
+     <li>Adding lines 2a or 3a into line 9 (they aren't in its list).</li>
+     <li>Using the Married filing jointly or Head of household standard deduction, or Tax Table column.</li>
+     <li>Not rounding the interest to whole dollars.</li>
+     <li>Mixing up the refund and owe lines, or swapping the routing and account numbers.</li>
+   </ul>`,'Teacher pack');
+}
+function teacherKey(v){
+  const key=keyFor(v), refund=key['34']>0;
+  const rows=ITEMS.map(it=>{
+    const val = lineById(it.id) ? fmt(key[it.id]) : TFIELDS[it.id].key(v,refund);
+    return `<tr><td>${it.label.split(' · ')[0].replace(/^Line Line/,'Line')}</td><td class="a">${val}</td></tr>`;
+  });
+  const half=Math.ceil(rows.length/2);
+  const tbl=r=>`<table class="key"><thead><tr><th>Item</th><th style="text-align:right">Answer</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
+  return sheet(`<h2 class="t">Answer Key — ${v.label}</h2>
+   <p class="sub">Taxpayer: ${v.first} ${v.mi}. ${v.last} · ${v.occ} · Filing status: Single</p>
+   <div class="result">${refund?`Refund of $${fmt(key['34'])} by direct deposit (${v.bank.type})`:`Owes $${fmt(key['37'])} — bank boxes left blank`}</div>
+   <div class="keycols">${tbl(rows.slice(0,half))}${tbl(rows.slice(half))}</div>`,`Teacher pack · ${v.label} key`);
+}
+/* ---------- move overflowing rows/cards onto extra sheets ---------- */
+function paginate(){
+  const LIMIT=11*96-0.45*96;
+  const bottom=sh=>{const t=sh.getBoundingClientRect().top;return Math.max(...[...sh.children].filter(c=>!c.classList.contains('pfoot')).map(c=>c.getBoundingClientRect().bottom))-t;};
+  let sh;
+  while((sh=[...document.querySelectorAll('.sheet')].find(x=>x.querySelector('[data-flow]')&&bottom(x)>LIMIT))){
+    const flow=sh.querySelector('[data-flow]'), box=flow.tBodies?flow.tBodies[0]:flow;
+    const nxt=sh.cloneNode(true), nflow=nxt.querySelector('[data-flow]'), nbox=nflow.tBodies?nflow.tBodies[0]:nflow;
+    nbox.innerHTML='';
+    [...nxt.children].forEach(c=>{ if(c!==nflow&&!c.contains(nflow)&&!c.classList.contains('pfoot')&&!c.matches('h2,h3')) c.remove(); });
+    const ttl=nxt.querySelector('h2,h3'); if(ttl&&!/continued/.test(ttl.textContent)) ttl.insertAdjacentHTML('beforeend',' <span style="font-weight:500;font-size:.7em">(continued)</span>');
+    sh.after(nxt);
+    while(bottom(sh)>LIMIT&&box.children.length>1) nbox.prepend(box.lastElementChild);
+  }
+}
+
+/* ---------- build ---------- */
+function build(which){
+  let h='';
+  const v=V[PRINT_VERSION];
+  if(which==='T'){ h=teacherGuide()+teacherKey(v); }
+  else { h=pageIntro(v)+pageDocs(v)+pageTable(v)+pages1040(v)+pageHints(v); }
+  $('#out').innerHTML=h;
+  window.ready=document.fonts.ready.then(paginate);
+  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===which));
+  document.title=(which==='T'?'Teacher pack':'Student packet')+' · Form 1040 Practice';
+  history.replaceState(null,'','#'+which);
+}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) build(b.dataset.p);});
+build(location.hash==='#T'?'T':'S');
+</script>
+</body>
+</html>

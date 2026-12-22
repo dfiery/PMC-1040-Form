@@ -1,0 +1,29 @@
+/* Look of the practice W-2, 1099-INT, Info card and bank check (shared by index.html and print.html) */
+/* ---------- source documents ---------- */
+.doc{background:#fff;border:1.5px solid #222;font-size:12px;position:relative;margin-bottom:14px}
+.doc .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 30px Lexend,sans-serif;color:rgba(197,59,55,.09);transform:rotate(-14deg);letter-spacing:.06em;text-align:center}
+.box{border:1px solid #222;margin:-0.5px;padding:3px 5px 4px;min-height:42px;position:relative;transition:background .3s}
+.box .bl{font-size:10px;line-height:1.2;color:#333}
+.box .bl b{font-size:10.5px;color:#000;margin-right:3px}
+.box .bv{font:500 13.5px "JetBrains Mono",monospace;margin-top:2px;white-space:pre-line}
+.w2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr)}
+.w2 .tall{grid-row:span 2}
+.foot{display:flex;justify-content:space-between;align-items:end;padding:6px 8px;border-top:2px solid #222;gap:10px;flex-wrap:wrap}
+.foot .fname{font:700 14px Inter}.foot .fname b{font:700 22px Lexend,sans-serif;margin-right:4px}
+.foot .fy{font:700 26px Lexend,sans-serif}
+.foot small{font-size:10px;color:#444}
+.i99{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr)}
+.scn{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #cfd5df;margin-bottom:14px}
+.scn h3{font:700 18px Lexend,sans-serif;margin:0 0 6px}
+.scn p{margin:6px 0}
+.scn ul{margin:6px 0;padding-left:20px}
+.scn .card{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--soft,#f3f5f9);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+.scn .card dt{color:var(--mut)}.scn .card dd{margin:0;font-weight:600}
+.check{background:linear-gradient(#eaf3ec,#dfeee3);border:1.5px solid #6a8f72;border-radius:6px;padding:14px 16px 10px;font-size:13px;position:relative;margin-bottom:12px}
+.check .r1{display:flex;justify-content:space-between}
+.check .bank{font:700 15px Lexend,sans-serif}
+.check .lineu{border-bottom:1px solid #6a8f72;min-height:20px;margin:10px 0 6px;color:#4c6152}
+.check .micr{font:500 17px "JetBrains Mono",monospace;letter-spacing:.06em;margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+.check .micr span{padding:2px 4px;border-radius:4px}
+.check .lab{display:flex;gap:18px;font-size:10.5px;color:#4c6152;flex-wrap:wrap}
+.check .lab span{min-width:90px}
